@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>AURA</title>
+<link rel="icon" href="assets/gallery/logo.webp">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.product-page {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+}
+
+.product-images {
+  width: 45%;
+}
+
+.product-images img {
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.product-page {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  align-items: flex-start;
+}
+
+.product-details {
+  width: 39%;
+  margin-left: 7%;
+  position: sticky;
+  top: 1px;     
+  align-self: flex-start; 
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.top-row h2 {
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.price {
+  text-align: right;
+}
+
+.price p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.notify-btn {
+  background: black;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.reviews {
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.size-bar,
+.soldout-bar {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.soldout-bar {
+  background: #2b2b2b;
+}
+
+.variants {
+  display: flex;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.variants img {
+  width: 90px;
+  cursor: pointer;
+}
+
+.notify-main {
+  width: 200px;
+  padding: 14px;
+  background: black;
+  color: white;
+  border: none;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note {
+  font-size: 11px;
+  margin: 15px 0;
+  opacity: 0.7;
+}
+
+.top-announcement {
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 8px 0;
+  border-bottom: 1px solid #000000;
+}
+
+.simple-header {
+  background: linear-gradient(90deg, #4a4a4a, #ffffff, #4a4a4a);
+  color: #000000;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+  animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.offcanvas-body a {
+  text-decoration: none;
+  color: #000;
+}
+
+.offcanvas-body a:hover {
+  text-decoration: none;
+}
+
+.comments-section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  width: 100%;
+  display: block;
+  clear: both;
+}
+
+.comments-title {
+  font-size: 26px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.comment-box {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  width: 100%;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.stars {
+  color: #f4b400;
+  font-size: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+#loadMoreBtn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.form-title {
+  margin-top: 40px;
+  margin-bottom: 15px;
+}
+
+#commentForm input,
+#commentForm select,
+#commentForm textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#commentForm button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+.accordion input {
+  display: none; 
+}
+
+.accordion label {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  font-weight: 500;
+}
+
+.accordion label span {
+  transition: transform 0.3s;
+}
+
+.accordion input:checked + label span {
+  transform: rotate(45deg); 
+}
+
+.acc-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  font-size: 13px;
+  padding-left: 5px;
+  color: #555;
+}
+
+.accordion input:checked + label + .acc-content {
+  max-height: 500px; 
+  padding-top: 8px;
+}
+
+.buy-btn{
+    width: 100%;
+  display:inline-block;
+  padding:12px 30px;
+  background:#000;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+  text-align: center;
+}
+.buy-btn:hover{
+  background:#444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-announcement text-center">
+  FREE SHIPPING ON DOMESTIC ORDERS
+</div>
+
+<header class="simple-header">
+  <div class="container d-flex justify-content-center align-items-center">
+    <h1 class="brand-title">Aura</h1>
+  </div>
+</header>
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+  <div class="d-flex align-items-center">
+
+    <button class="btn text-dark btn-outline-light me-2"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sideMenu" style="margin-left: 2%;">
+      <i class="fas fa-bars fs-5"></i>
+    </button>
+
+    <h5 class="text-dark text-uppercase mb-0" style="font-size: large;">
+     SKELETON
+    </h5>
+
+  </div>
+    
+    <a href="cart.html" class="btn btn-outline-light me-3 text-uppercase text-dark mb-0 "
+      style="font-size: large; cursor: pointer;">
+      <i class="bi bi-cart"></i> <h5>Cart 🛒</h5> 
+    </a>
+
+</div>
+
+<div class="offcanvas offcanvas-start" style="background-color: #2d2d2de3;" tabindex="-1" id="sideMenu">
+  
+  <div class="offcanvas-header">
+    <h5 class="navbar-brand fw-bold brand-text" href="index.html">
+      AURA <span class="brand-sub ">WATCHES</span></h5>
+  </div>
+
+  <div class="offcanvas-body">
+
+    <a href="index.html" class="d-block mb-3 fw-bold" style="color: #d2b48c; ">Home</a>
+    <a href="About.html" class="d-block mb-3 fw-bold" style="color: #d2b48c;">About</a>
+    <a href="FAQs.html" class="d-block mb-3 fw-bold"  style="color:#d2b48c ;">FAQs</a>
+    <a href="Contact.html" class="d-block fw-bold" style="color:#d2b48c;">Contact</a>
+
+    <hr>
+
+    <h6 class="fw-bold" style="color: #8b5a2b; font-size: large;">Products</h6>
+    <a href="Vintage.html" class="d-block mb-2" style="color: #d2b48c;" >Vintage Inspired</a>
+    <a href="skeleton.html" class="d-block mb-2" style="color: #d2b48c;" >Skeleton</a>
+    <a href="chronograph.html" class="d-block mb-2" style="color: #d2b48c;" >Chronograph</a>
+    <a href="Polycarbonate.html" class="d-block mb-2" style="color: #d2b48c;" >Polycarbonate</a>
+
+    <hr>
+
+  </div>
+</div>
+
+<div class="product-page">
+
+  <div class="product-images">
+    <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 2/aaa.webp">
+    <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 2/b.jpg">
+    <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 2/c.jpg">
+    <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 2/d.jpg">
+    <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 2/e.jpg">
+    <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 2/f.jpg">
+
+  </div>
+
+  <div class="product-details">
+
+    <div class="top-row">
+      <h2>Skeleton 002: Steel Frost</h2>
+      <div class="price">
+        <p>Rs.75,400.00 </p>
+        <button class="notify-btn">NOTIFY ME</button>
+      </div>
+    </div>
+
+    <div class="reviews">
+      ★★★★★ <span>8 Reviews</span>
+    </div>
+
+    <div class="size-bar">SIZE: 40 MM</div>
+        <a href="cart.html" class=" buy-btn btn-dark">
+          Buy Now
+        </a>
+
+
+
+
+    <div class="variants">
+      <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 5/a.png">
+      <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 3/a.png">
+      <img src="assets/watches/BROWSE THE SKELETON/BROWSE THE SKELETON 4/a.png">
+    </div>
+
+    <button class="notify-main">NOTIFY ME</button>
+
+    <p class="description">
+            The Skeleton 002: Steel Frost is a true work of art that elevates the idea of a "statement piece", transcending the boundaries of style and fashion. This model elevates our best-selling Skeleton 002 with a frosted finish on its surfaces, taking this already stunning timepiece to a new level.
+    </p>
+
+    <p class="note">Note: Due to the frosted finish on this watch model, band adjustments using included tool can be more difficult and pose a higher risk of damage to the watch. For this reason, we recommend taking this watch to a professional for all adjustments, and cannot accept exchanges or returns due to scratching or blemishing of any kind. </p>
+
+<div class="accordion">
+
+  <div class="acc-item">
+    <input type="checkbox" id="specs" />
+    <label for="specs">SPECS <span>+</span></label>
+    <div class="acc-content">
+      <p>Case: Stainless steel, Dial: Black, Movement: Quartz, Glass: Sapphire crystal</p>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <input type="checkbox" id="warranty" />
+    <label for="warranty">WARRANTY <span>+</span></label>
+    <div class="acc-content">
+      <p>2-year international warranty covering movement and battery issues.</p>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <input type="checkbox" id="shipping" />
+    <label for="shipping">SHIPPING & RETURNS <span>+</span></label>
+    <div class="acc-content">
+      <p>Free shipping on domestic orders. Easy 30-day returns with full refund.</p>
+    </div>
+  </div>
+
+</div>
+
+
+  </div>
+</div> 
+
+<section class="comments-section">
+  <h3 class="comments-title">Customer Reviews</h3>
+
+  <div id="commentsList">
+    <div class="comment-box">
+      <div class="comment-header">
+        <strong>Ali Chaudary</strong>
+        <span class="stars">★★★★★</span>
+      </div>
+      <p>Excellent quality product! Highly recommended.</p>
+    </div>
+  </div>
+
+
+  <div class="comment-box">
+    <div class="comment-header">
+      <strong>Ali Khan</strong>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p>
+      Excellent quality product! Build quality bohat solid hai aur finishing bilkul premium feel deti hai. 
+      Same product receive hua jo pictures mein show tha. Highly recommended 👍
+    </p>
+  </div>
+
+  <div class="comment-box">
+    <div class="comment-header">
+      <strong>Yahya Siddique</strong>
+      <span class="stars">★★★★☆</span>
+    </div>
+    <p>
+      Watch ka design classy aur elegant hai. Daily use ke liye perfect hai. 
+      Delivery time thora late tha lekin product bilkul safe aur well packed mila.
+    </p>
+  </div>
+
+  <div class="comment-box hidden">
+    <div class="comment-header">
+      <strong>Sara Ahmed</strong>
+      <span class="stars">★★★★☆</span>
+    </div>
+    <p>
+      Overall quality bohat achi hai. Strap comfortable hai aur wrist pe achi lagti hai.
+      Bas box thora simple tha, baqi product se fully satisfied hoon.
+    </p>
+  </div>
+
+  <div class="comment-box hidden">
+    <div class="comment-header">
+      <strong>Usman Raza</strong>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p>
+      Price ke hisaab se quality outstanding hai. Weight balanced hai aur dial ka look premium feel deta hai.
+      Pehli baar order kiya aur experience bohat acha raha.
+    </p>
+  </div>
+
+  <div class="comment-box hidden">
+    <div class="comment-header">
+      <strong>Ayesha Malik</strong>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p>
+      Mujhe iska color aur finishing bohat pasand aayi. Casual aur formal dono outfits ke sath perfect match karti hai.
+      Friends ne bhi compliment diya 🙂
+    </p>
+  </div>
+
+  <div class="comment-box hidden">
+    <div class="comment-header">
+      <strong>Bilal Hussain</strong>
+      <span class="stars">★★★★☆</span>
+    </div>
+    <p>
+      Chronograph working bilkul smooth hai aur buttons responsive hain.
+      Delivery fast thi aur customer support bhi cooperative raha.
+    </p>
+  </div>
+
+  <div class="comment-box hidden">
+    <div class="comment-header">
+      <strong>Fatima Noor</strong>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p>
+      Gift ke liye order ki thi aur recipient ko bohat pasand aayi.
+      Presentation achi thi aur product bilkul damage-free receive hua.
+    </p>
+  </div>
+
+  <div class="comment-box hidden">
+    <div class="comment-header">
+      <strong>Ahmed Ali</strong>
+      <span class="stars">★★★★☆</span>
+    </div>
+    <p>
+      Overall experience acha raha. Watch comfortable hai aur daily wear ke liye suitable hai.
+      Thori si heavy feel hoti hai lekin quality usko justify karti hai.
+    </p>
+  </div>
+
+</div>
+
+
+  <button id="loadMoreBtn">Load More Reviews</button>
+
+  <h4 class="form-title">Leave a Review</h4>
+
+  <form id="commentForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <select id="rating" required>
+      <option value="">Rating</option>
+      <option value="★★★★★">★★★★★</option>
+      <option value="★★★★☆">★★★★☆</option>
+      <option value="★★★☆☆">★★★☆☆</option>
+      <option value="★★☆☆☆">★★☆☆☆</option>
+      <option value="★☆☆☆☆">★☆☆☆☆</option>
+    </select>
+    <textarea id="comment" placeholder="Write your review..." required></textarea>
+    <button type="submit">Submit Review</button>
+  </form>
+</section>
+<section class="py-5" style=" background-color: #e0e0e0; margin-top: 2%;">
+  <div class="container-fluid">
+    <div class="row text-center g-4">
+
+
+      <div class="col-md-4 ">
+        <i class="fas fa-shield-alt fs-1 mb-3" style="color:rgb(0, 0, 0);"></i>
+        <h6 class="text-dark fw-bold mb-1">2 Year Warranty</h6>
+        <p class="text-dark mb-0">Guaranteed quality & reliability</p>
+      </div>
+
+
+      <div class="col-md-4 ">
+        <i class="fas fa-undo-alt fs-1 mb-3" style="color:rgb(0, 0, 0);"></i>
+        <h6 class="text-dark fw-bold mb-1">Hassle-Free Returns</h6>
+        <p class="text-dark mb-0">Easy & smooth return process</p>
+      </div>
+
+
+      <div class="col-md-4 ">
+        <i class="fas fa-lock fs-1 mb-3" style="color:rgb(0, 0, 0);"></i>
+        <h6 class="text-dark fw-bold mb-1">100% Secure Checkout</h6>
+        <p class="text-dark mb-0">Safe & encrypted payments</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5" style="background-color: rgb(255, 255, 255);">
+  <div class="container-fluid px-4">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-6">
+        <h4 class="text-dark mb-2">Stay Connected</h4>
+        <p class="text-secondary mb-4">
+          Subscribe for latest launches & exclusive offers
+        </p>
+
+        <form class="d-flex gap-2 justify-content-center flex-wrap">
+          <input type="email"
+                 class="form-control text-dark border-0 "
+                 style="max-width: 360px; background-color: #dfd8d8;" 
+                 placeholder="Enter your email">
+          <button class="btn btn-warning text-dark px-4">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="text-dark pt-4" style="background-color:#d9d9d9;">
+  <div class="container-fluid px-5">
+    <div class="row gy-5">
+
+
+      <div class="col-lg-4">
+        <h3 class="fw-bold mb-3" style="color: #4a4a4a;">
+          AURA <span style="color:#b8870b;">WATCHES</span>
+        </h3>
+        <p style="color:#000000;">
+          Timeless elegance crafted with precision. Luxury timepieces designed for modern lifestyles.
+        </p>
+
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-dark fs-5"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-dark fs-5"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-dark fs-5"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-dark fs-5"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+
+      <div class="col-lg-4">
+        <h5 class="mb-3 fw-bold" style="color: #000;">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="index.html" class="text-decoration-none text-dark">Home</a></li>
+          <li class="mb-2"><a href="About.html" class="text-decoration-none text-dark">About Us</a></li>
+          <li class="mb-2"><a href="Contact.html" class="text-decoration-none text-dark">Contact</a></li>
+          <li class="mb-2"><a href="FAQs.html" class="text-decoration-none text-dark">FAQs</a></li>
+        </ul>
+      </div>
+
+
+      <div class="col-lg-4">
+        <h5 class="mb-3 fw-bold" style="color: #000;">Contact</h5>
+        <p style="color:black;"><i class="fas fa-phone-alt me-2"></i>+1 234 567 890</p>
+        <p style="color:black;"><i class="fas fa-envelope me-2"></i>info@aurawatches.com</p>
+        <p style="color:black;"><i class="fas fa-map-marker-alt me-2"></i>Miami, Florida</p>
+      </div>
+
+    </div>
+
+
+    <div class="text-center mt-5 pt-4 border-top border-dark">
+      <p class="mb-0">&copy; 2025 Aura Watches. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("commentForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+});
+  document.getElementById("loadMoreBtn").addEventListener("click", function () {
+    document.querySelectorAll(".comment-box.hidden").forEach(function(el) {
+      el.classList.remove("hidden");
+    });
+    this.style.display = "none";
+  });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+
+</body>
+</html>

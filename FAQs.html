@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>AURA</title>
+<link rel="icon" href="assets/gallery/logo.webp">
+<style>
+    .faq-tabs .list-group-item {
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+  border: none;
+  border-left: 3px solid transparent;
+}
+
+.faq-tabs .list-group-item.active {
+  color: #fff;
+  border-left: 3px solid #b8870b;
+  background: rgba(255,255,255,0.05);
+}
+
+.faq-content {
+  display: none;
+}
+
+.faq-content.active {
+  display: block;
+}
+
+details {
+  border-bottom: 1px solid #333;
+  padding: 12px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+</style>
+</head>
+<body style="background-color: #0a0a0a;">
+<nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold brand-text" href="index.html">
+      AURA <span class="brand-sub ">WATCHES</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html" >Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="FAQs.html">FAQs</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Products
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Vintage.html">Vintage Inspired</a></li>
+            <li><a class="dropdown-item" href="skeleton.html">Skeleton</a></li>
+            <li><a class="dropdown-item" href="chronograph.html">Chronograph</a></li>
+            <li><a class="dropdown-item" href="Polycarbonate.html">Polycarbonate </a></li>
+
+          </ul>
+        </li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        </li>
+      </ul>
+
+      <form class="d-flex">
+        <input class="form-control bg-transparent border border-dark text-white me-2" 
+               type="search"  placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-dark" style="color:#64523c;" type="submit">Search</button>
+      </form>
+
+    </div>
+  </div>
+</nav>
+
+
+<section class="faqs-section" style="margin-top: 6%; background-color:#0a0a0a; color:#f0f0f0; padding:60px 20px; font-family:Arial, sans-serif;">
+  <div class="container" style="max-width:1000px; margin:0 auto;">
+
+    <h2 style="text-align:center; font-size:2.5rem; font-weight:bold; margin-bottom:40px;">FAQs</h2>
+
+    <div class="faq-category" style="margin-bottom:30px;">
+      <h3 style="color:#64523c; font-weight:bold; margin-bottom:15px;">Shipping + Payment</h3>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">When will my order ship?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Orders are typically processed within 1–2 business days. You will receive a tracking number once your order ships.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">Why was my order cancelled?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Orders may be cancelled due to stock unavailability, payment issues, or verification checks. Please contact support for details.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">Will I be responsible for international taxes and duties?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Yes, any applicable taxes or customs duties are the responsibility of the recipient and vary by destination country.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">I need to change something on my order. How can I do that?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Please contact us immediately. Changes can only be made before the order is processed for shipping.</p>
+      </details>
+    </div>
+
+    <div class="faq-category" style="margin-bottom:30px;">
+      <h3 style="color:#64523c; font-weight:bold; margin-bottom:15px;">Returns</h3>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">What is the shipping policy?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">We offer worldwide shipping with full tracking. Delivery times vary by destination.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">How do I return a product?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Products can be returned within 14 days of delivery in original condition and packaging. Contact support for instructions.</p>
+      </details>
+    </div>
+
+    <div class="faq-category" style="margin-bottom:30px;">
+      <h3 style="color:#64523c; font-weight:bold; margin-bottom:15px;">Price Adjustments</h3>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">Do you offer price adjustments?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">We occasionally offer promotions. Please contact us if you recently purchased an item and a price adjustment applies.</p>
+      </details>
+    </div>
+
+    <div class="faq-category" style="margin-bottom:30px;">
+      <h3 style="color:#64523c; font-weight:bold; margin-bottom:15px;">Watch Specifications</h3>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">Is there a warranty?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">All AURA watches come with a 2-year warranty covering manufacturing defects.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">What type of glass is used?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Scratch-resistant sapphire crystal is used in all premium models.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">What type of battery is used?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">High-performance lithium batteries for long-lasting performance.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">Are AURA Watches waterproof?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Most models are water-resistant up to 50 meters. Please check individual specifications.</p>
+      </details>
+
+      <details style="margin-bottom:10px; border-left:3px solid #d4af37; padding-left:15px;">
+        <summary style="cursor:pointer; font-weight:bold;">What type of movements are used?</summary>
+        <p style="margin:10px 0 0 0; color:#ccc;">Swiss quartz and automatic mechanical movements, precision-engineered for luxury timepieces.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="get-in-touch" style="margin-top: -7%; background-color:#0a0a0a; color:#f0f0f0; text-align:center; padding:60px 20px; font-family:Arial, sans-serif;">
+  
+  <div style="font-size:4rem; margin-bottom:20px;">💬</div>
+  
+  <h2 style="font-size:2.5rem; font-weight:bold; margin-bottom:15px; color:rgb(107, 92, 47);">GET IN TOUCH</h2>
+  
+  <p style="font-size:1.1rem; color:#ccc; max-width:600px; margin:0 auto 30px auto;">
+    Have questions about your order or a general enquiry? Our team is here to assist you promptly.
+  </p>
+  <a href="Contact.html" 
+     style=" display:inline-block; background-color:#c79f0c; color:#0a0a0a; font-weight:bold; padding:12px 30px; border-radius:8px; text-decoration:none;transition:all 0.3s ease;"
+     onmouseover="this.style.backgroundColor='#b8952f'; this.style.color='#fff';"
+     onmouseout="this.style.backgroundColor='#d4af37'; this.style.color='#0a0a0a';">
+    CONTACT
+  </a>
+</section>
+
+<section class="bg-black py-5" style="margin-top: 3%;">
+  <div class="container-fluid">
+    <div class="row text-center g-4">
+
+      <div class="col-md-4 ">
+        <i class="fas fa-shield-alt fs-1 mb-3" style="color:gray;"></i>
+        <h6 class="text-light fw-bold mb-1">2 Year Warranty</h6>
+        <p class="text-secondary mb-0">Guaranteed quality & reliability</p>
+      </div>
+
+      <div class="col-md-4 ">
+        <i class="fas fa-undo-alt fs-1 mb-3" style="color:gray;"></i>
+        <h6 class="text-light fw-bold mb-1">Hassle-Free Returns</h6>
+        <p class="text-secondary mb-0">Easy & smooth return process</p>
+      </div>
+
+      <div class="col-md-4 ">
+        <i class="fas fa-lock fs-1 mb-3" style="color:gray;"></i>
+        <h6 class="text-light fw-bold mb-1">100% Secure Checkout</h6>
+        <p class="text-secondary mb-0">Safe & encrypted payments</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="py-5" style="background-color: black;">
+  <div class="container-fluid px-4">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-6">
+        <h4 class="text-light mb-2">Stay Connected</h4>
+        <p class="text-secondary mb-4">
+          Subscribe for latest launches & exclusive offers
+        </p>
+
+        <form class="d-flex gap-2 justify-content-center flex-wrap">
+          <input type="email"
+                 class="form-control text-light border-0"
+                 style="max-width: 360px; background-color: #282828;" 
+                 placeholder="Enter your email">
+          <button class="btn btn-warning text-dark px-4">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="bg-black text-light pt-5">
+  <div class="container">
+    <div class="row gy-5 align-items-start">
+
+      <div class="col-lg-4">
+        <h3 class="fw-bold mb-3">
+          AURA <span style="color:#b8870b;">WATCHES</span>
+        </h3>
+        <p style="color:#aaa;">
+          Timeless elegance crafted with precision. Luxury timepieces designed for modern lifestyles.
+        </p>
+
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-light fs-5"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-light fs-5"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-light fs-5"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <h5 class="mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="index.html" class="text-decoration-none text-light">Home</a></li>
+          <li class="mb-2"><a href="About.html" class="text-decoration-none text-light">About Us</a></li>
+          <li class="mb-2"><a href="Contact.html" class="text-decoration-none text-light">Contact</a></li>
+          <li class="mb-2"><a href="FAQs.html" class="text-decoration-none text-light">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h5 class="mb-3">Contact</h5>
+        <p style="color:#aaa;"><i class="fas fa-phone-alt me-2"></i>+1 234 567 890</p>
+        <p style="color:#aaa;"><i class="fas fa-envelope me-2"></i>info@aurawatches.com</p>
+        <p style="color:#aaa;"><i class="fas fa-map-marker-alt me-2"></i>Miami, Florida</p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5 pt-4 border-top border-secondary">
+      <p class="mb-0" style="color:#666;">
+        &copy; 2025 Aura Watches. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>
